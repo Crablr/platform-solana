@@ -1,0 +1,7 @@
+{
+  "extends": "@repo/codebase-config/tsconfig-base.json",
+  "include": ["scripts/**/*.ts"],
+  "compilerOptions": {
+    "resolveJsonModule": true
+  }
+}

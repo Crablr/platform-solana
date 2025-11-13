@@ -28,6 +28,7 @@ pub fn reserve_transfer_spl(
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct ReserveTransferParams {
     pub uid: u128,
+    pub charge_id: u8,
     pub amount: u64,
 }
 
@@ -142,5 +143,5 @@ pub struct ReserveTransferNative<'info> {
 #[account]
 #[derive(InitSpace)]
 pub struct RelayTransfer {
-    pub amount: u64
+    pub amount: u64,
 }

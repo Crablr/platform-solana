@@ -125,6 +125,7 @@ describe("token-transfer-relay", () => {
 
         const messageBytes = Buffer.concat([
           transferUidBytes,
+          toBufferLE(0n, 1),
           mintKeypair.publicKey.toBytes(),
           transferValueBytes,
           signatureExpirationBytes,
@@ -143,6 +144,7 @@ describe("token-transfer-relay", () => {
             .reserveTransferSpl(
               {
                 uid: new BN(transferUid.toString()),
+                chargeId: 0,
                 amount: new BN(transferValue.toString()),
               },
               new BN(signatureExpiration),
@@ -207,7 +209,7 @@ describe("token-transfer-relay", () => {
             .accounts({
               tokenProgram: tokenProgramId,
               depositor: depositorKeypair.publicKey,
-              merchant: receiverKeypair.publicKey,
+              to: receiverKeypair.publicKey,
               mint: mintKeypair.publicKey,
             })
             .rpc(),
@@ -249,7 +251,7 @@ describe("token-transfer-relay", () => {
           .accounts({
             tokenProgram: tokenProgramId,
             depositor: depositorKeypair.publicKey,
-            merchant: receiverKeypair.publicKey,
+            to: receiverKeypair.publicKey,
             mint: mintKeypair.publicKey,
           })
           .rpc();
@@ -288,6 +290,7 @@ describe("token-transfer-relay", () => {
 
         const messageBytes = Buffer.concat([
           transferUidBytes,
+          toBufferLE(0n, 1),
           mintKeypair.publicKey.toBytes(),
           transferValueBytes,
           signatureExpirationBytes,
@@ -306,6 +309,7 @@ describe("token-transfer-relay", () => {
             .reserveTransferSpl(
               {
                 uid: new BN(transferUid.toString()),
+                chargeId: 0,
                 amount: new BN(transferValue.toString()),
               },
               new BN(signatureExpiration),
@@ -325,7 +329,7 @@ describe("token-transfer-relay", () => {
           .accounts({
             tokenProgram: tokenProgramId,
             depositor: depositorKeypair.publicKey,
-            merchant: receiverKeypair.publicKey,
+            to: receiverKeypair.publicKey,
             mint: mintKeypair.publicKey,
           })
           .rpc();
@@ -362,6 +366,7 @@ describe("token-transfer-relay", () => {
 
       const messageBytes = Buffer.concat([
         transferUidBytes,
+        toBufferLE(0n, 1),
         Buffer.from("native"),
         transferValueBytes,
         signatureExpirationBytes,
@@ -380,6 +385,7 @@ describe("token-transfer-relay", () => {
           .reserveTransferNative(
             {
               uid: new BN(transferUid.toString()),
+              chargeId: 0,
               amount: new BN(transferValue.toString()),
             },
             new BN(signatureExpiration),
@@ -433,7 +439,7 @@ describe("token-transfer-relay", () => {
           .methods.executeTransferNative(new BN(transferUid.toString()))
           .accounts({
             depositor: depositorKeypair.publicKey,
-            merchant: receiverKeypair.publicKey,
+            to: receiverKeypair.publicKey,
           })
           .rpc(),
         "A has one constraint was violated",
@@ -461,7 +467,7 @@ describe("token-transfer-relay", () => {
         .executeTransferNative(new BN(transferUid.toString()))
         .accounts({
           depositor: depositorKeypair.publicKey,
-          merchant: receiverKeypair.publicKey,
+          to: receiverKeypair.publicKey,
         })
         .rpc();
 
@@ -495,6 +501,7 @@ describe("token-transfer-relay", () => {
 
       const messageBytes = Buffer.concat([
         transferUidBytes,
+        toBufferLE(0n, 1),
         Buffer.from("native"),
         transferValueBytes,
         signatureExpirationBytes,
@@ -513,6 +520,7 @@ describe("token-transfer-relay", () => {
           .reserveTransferNative(
             {
               uid: new BN(transferUid.toString()),
+              chargeId: 0,
               amount: new BN(transferValue.toString()),
             },
             new BN(signatureExpiration),
@@ -528,7 +536,7 @@ describe("token-transfer-relay", () => {
         .executeTransferNative(new BN(transferUid.toString()))
         .accounts({
           depositor: depositorKeypair.publicKey,
-          merchant: receiverKeypair.publicKey,
+          to: receiverKeypair.publicKey,
         })
         .rpc();
     });

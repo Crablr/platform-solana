@@ -7,7 +7,7 @@ use crate::{
     instructions::{Relay, RelayTransfer},
 };
 
-pub fn execute_transfer_spl(ctx: Context<ExecuteTransferSpl>, _: u128) -> Result<()> {
+fn transfer_spl(ctx: Context<ExecuteTransferSpl>) -> Result<()> {
     let relay_bump = ctx.bumps.relay;
     let authority_seeds = &[RELAY_SEED, &[relay_bump]];
     let signer_seeds = &[&authority_seeds[..]];
@@ -17,7 +17,7 @@ pub fn execute_transfer_spl(ctx: Context<ExecuteTransferSpl>, _: u128) -> Result
         TransferChecked {
             from: ctx.accounts.relay_vault.to_account_info(),
             mint: ctx.accounts.mint.to_account_info(),
-            to: ctx.accounts.merchant_vault.to_account_info(),
+            to: ctx.accounts.to_vault.to_account_info(),
             authority: ctx.accounts.relay.to_account_info(),
         },
         signer_seeds,
@@ -31,6 +31,14 @@ pub fn execute_transfer_spl(ctx: Context<ExecuteTransferSpl>, _: u128) -> Result
     Ok(())
 }
 
+pub fn execute_transfer_spl(ctx: Context<ExecuteTransferSpl>, _: u128) -> Result<()> {
+    transfer_spl(ctx)
+}
+
+pub fn revert_transfer_spl(ctx: Context<ExecuteTransferSpl>, _: u128) -> Result<()> {
+    transfer_spl(ctx)
+}
+
 #[derive(Accounts)]
 #[instruction(uid: u128)]
 pub struct ExecuteTransferSpl<'info> {
@@ -40,7 +48,7 @@ pub struct ExecuteTransferSpl<'info> {
     /// CHECK: Set by trusted operator
     pub depositor: UncheckedAccount<'info>,
     /// CHECK: Set by trusted operator
-    pub merchant: UncheckedAccount<'info>,
+    pub to: UncheckedAccount<'info>,
 
     // PDA accounts
     #[account(
@@ -71,10 +79,10 @@ pub struct ExecuteTransferSpl<'info> {
         init_if_needed,
         payer = operator,
         associated_token::mint = mint,
-        associated_token::authority = merchant,
+        associated_token::authority = to,
         associated_token::token_program = token_program
     )]
-    pub merchant_vault: InterfaceAccount<'info, TokenAccount>,
+    pub to_vault: InterfaceAccount<'info, TokenAccount>,
 
     // Solana system accounts
     pub token_program: Interface<'info, TokenInterface>,
@@ -86,15 +94,23 @@ pub struct ExecuteTransferSpl<'info> {
     pub operator: Signer<'info>,
 }
 
-pub fn execute_transfer_native(ctx: Context<ExecuteTransferNative>, _: u128) -> Result<()> {
+fn transfer_native(ctx: Context<ExecuteTransferNative>) -> Result<()> {
     ctx.accounts
         .relay_transfer
         .sub_lamports(ctx.accounts.relay_transfer.amount)?;
     ctx.accounts
-        .merchant
+        .to
         .add_lamports(ctx.accounts.relay_transfer.amount)?;
 
     Ok(())
+}
+
+pub fn execute_transfer_native(ctx: Context<ExecuteTransferNative>, _: u128) -> Result<()> {
+    transfer_native(ctx)
+}
+
+pub fn revert_transfer_native(ctx: Context<ExecuteTransferNative>, _: u128) -> Result<()> {
+    transfer_native(ctx)
 }
 
 #[derive(Accounts)]
@@ -105,7 +121,7 @@ pub struct ExecuteTransferNative<'info> {
     pub depositor: UncheckedAccount<'info>,
     #[account(mut)]
     /// CHECK: Set by trusted operator
-    pub merchant: UncheckedAccount<'info>,
+    pub to: UncheckedAccount<'info>,
 
     // PDA accounts
     #[account(

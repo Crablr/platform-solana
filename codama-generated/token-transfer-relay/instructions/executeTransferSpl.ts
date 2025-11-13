@@ -56,11 +56,11 @@ export type ExecuteTransferSplInstruction<
   TProgram extends string = typeof TOKEN_TRANSFER_RELAY_PROGRAM_ADDRESS,
   TAccountMint extends string | AccountMeta<string> = string,
   TAccountDepositor extends string | AccountMeta<string> = string,
-  TAccountMerchant extends string | AccountMeta<string> = string,
+  TAccountTo extends string | AccountMeta<string> = string,
   TAccountRelay extends string | AccountMeta<string> = string,
   TAccountRelayTransfer extends string | AccountMeta<string> = string,
   TAccountRelayVault extends string | AccountMeta<string> = string,
-  TAccountMerchantVault extends string | AccountMeta<string> = string,
+  TAccountToVault extends string | AccountMeta<string> = string,
   TAccountTokenProgram extends
     | string
     | AccountMeta<string> = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
@@ -82,9 +82,7 @@ export type ExecuteTransferSplInstruction<
       TAccountDepositor extends string
         ? WritableAccount<TAccountDepositor>
         : TAccountDepositor,
-      TAccountMerchant extends string
-        ? ReadonlyAccount<TAccountMerchant>
-        : TAccountMerchant,
+      TAccountTo extends string ? ReadonlyAccount<TAccountTo> : TAccountTo,
       TAccountRelay extends string
         ? ReadonlyAccount<TAccountRelay>
         : TAccountRelay,
@@ -94,9 +92,9 @@ export type ExecuteTransferSplInstruction<
       TAccountRelayVault extends string
         ? WritableAccount<TAccountRelayVault>
         : TAccountRelayVault,
-      TAccountMerchantVault extends string
-        ? WritableAccount<TAccountMerchantVault>
-        : TAccountMerchantVault,
+      TAccountToVault extends string
+        ? WritableAccount<TAccountToVault>
+        : TAccountToVault,
       TAccountTokenProgram extends string
         ? ReadonlyAccount<TAccountTokenProgram>
         : TAccountTokenProgram,
@@ -151,11 +149,11 @@ export function getExecuteTransferSplInstructionDataCodec(): FixedSizeCodec<
 export type ExecuteTransferSplAsyncInput<
   TAccountMint extends string = string,
   TAccountDepositor extends string = string,
-  TAccountMerchant extends string = string,
+  TAccountTo extends string = string,
   TAccountRelay extends string = string,
   TAccountRelayTransfer extends string = string,
   TAccountRelayVault extends string = string,
-  TAccountMerchantVault extends string = string,
+  TAccountToVault extends string = string,
   TAccountTokenProgram extends string = string,
   TAccountAssociatedTokenProgram extends string = string,
   TAccountSystemProgram extends string = string,
@@ -163,11 +161,11 @@ export type ExecuteTransferSplAsyncInput<
 > = {
   mint: Address<TAccountMint>;
   depositor: Address<TAccountDepositor>;
-  merchant: Address<TAccountMerchant>;
+  to: Address<TAccountTo>;
   relay?: Address<TAccountRelay>;
   relayTransfer?: Address<TAccountRelayTransfer>;
   relayVault?: Address<TAccountRelayVault>;
-  merchantVault?: Address<TAccountMerchantVault>;
+  toVault?: Address<TAccountToVault>;
   tokenProgram?: Address<TAccountTokenProgram>;
   associatedTokenProgram?: Address<TAccountAssociatedTokenProgram>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -178,11 +176,11 @@ export type ExecuteTransferSplAsyncInput<
 export async function getExecuteTransferSplInstructionAsync<
   TAccountMint extends string,
   TAccountDepositor extends string,
-  TAccountMerchant extends string,
+  TAccountTo extends string,
   TAccountRelay extends string,
   TAccountRelayTransfer extends string,
   TAccountRelayVault extends string,
-  TAccountMerchantVault extends string,
+  TAccountToVault extends string,
   TAccountTokenProgram extends string,
   TAccountAssociatedTokenProgram extends string,
   TAccountSystemProgram extends string,
@@ -192,11 +190,11 @@ export async function getExecuteTransferSplInstructionAsync<
   input: ExecuteTransferSplAsyncInput<
     TAccountMint,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountRelayVault,
-    TAccountMerchantVault,
+    TAccountToVault,
     TAccountTokenProgram,
     TAccountAssociatedTokenProgram,
     TAccountSystemProgram,
@@ -208,11 +206,11 @@ export async function getExecuteTransferSplInstructionAsync<
     TProgramAddress,
     TAccountMint,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountRelayVault,
-    TAccountMerchantVault,
+    TAccountToVault,
     TAccountTokenProgram,
     TAccountAssociatedTokenProgram,
     TAccountSystemProgram,
@@ -227,11 +225,11 @@ export async function getExecuteTransferSplInstructionAsync<
   const originalAccounts = {
     mint: { value: input.mint ?? null, isWritable: false },
     depositor: { value: input.depositor ?? null, isWritable: true },
-    merchant: { value: input.merchant ?? null, isWritable: false },
+    to: { value: input.to ?? null, isWritable: false },
     relay: { value: input.relay ?? null, isWritable: false },
     relayTransfer: { value: input.relayTransfer ?? null, isWritable: true },
     relayVault: { value: input.relayVault ?? null, isWritable: true },
-    merchantVault: { value: input.merchantVault ?? null, isWritable: true },
+    toVault: { value: input.toVault ?? null, isWritable: true },
     tokenProgram: { value: input.tokenProgram ?? null, isWritable: false },
     associatedTokenProgram: {
       value: input.associatedTokenProgram ?? null,
@@ -286,12 +284,12 @@ export async function getExecuteTransferSplInstructionAsync<
       ],
     });
   }
-  if (!accounts.merchantVault.value) {
-    accounts.merchantVault.value = await getProgramDerivedAddress({
+  if (!accounts.toVault.value) {
+    accounts.toVault.value = await getProgramDerivedAddress({
       programAddress:
         'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL' as Address<'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL'>,
       seeds: [
-        getAddressEncoder().encode(expectAddress(accounts.merchant.value)),
+        getAddressEncoder().encode(expectAddress(accounts.to.value)),
         getAddressEncoder().encode(expectAddress(accounts.tokenProgram.value)),
         getAddressEncoder().encode(expectAddress(accounts.mint.value)),
       ],
@@ -311,11 +309,11 @@ export async function getExecuteTransferSplInstructionAsync<
     accounts: [
       getAccountMeta(accounts.mint),
       getAccountMeta(accounts.depositor),
-      getAccountMeta(accounts.merchant),
+      getAccountMeta(accounts.to),
       getAccountMeta(accounts.relay),
       getAccountMeta(accounts.relayTransfer),
       getAccountMeta(accounts.relayVault),
-      getAccountMeta(accounts.merchantVault),
+      getAccountMeta(accounts.toVault),
       getAccountMeta(accounts.tokenProgram),
       getAccountMeta(accounts.associatedTokenProgram),
       getAccountMeta(accounts.systemProgram),
@@ -329,11 +327,11 @@ export async function getExecuteTransferSplInstructionAsync<
     TProgramAddress,
     TAccountMint,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountRelayVault,
-    TAccountMerchantVault,
+    TAccountToVault,
     TAccountTokenProgram,
     TAccountAssociatedTokenProgram,
     TAccountSystemProgram,
@@ -344,11 +342,11 @@ export async function getExecuteTransferSplInstructionAsync<
 export type ExecuteTransferSplInput<
   TAccountMint extends string = string,
   TAccountDepositor extends string = string,
-  TAccountMerchant extends string = string,
+  TAccountTo extends string = string,
   TAccountRelay extends string = string,
   TAccountRelayTransfer extends string = string,
   TAccountRelayVault extends string = string,
-  TAccountMerchantVault extends string = string,
+  TAccountToVault extends string = string,
   TAccountTokenProgram extends string = string,
   TAccountAssociatedTokenProgram extends string = string,
   TAccountSystemProgram extends string = string,
@@ -356,11 +354,11 @@ export type ExecuteTransferSplInput<
 > = {
   mint: Address<TAccountMint>;
   depositor: Address<TAccountDepositor>;
-  merchant: Address<TAccountMerchant>;
+  to: Address<TAccountTo>;
   relay: Address<TAccountRelay>;
   relayTransfer: Address<TAccountRelayTransfer>;
   relayVault: Address<TAccountRelayVault>;
-  merchantVault: Address<TAccountMerchantVault>;
+  toVault: Address<TAccountToVault>;
   tokenProgram?: Address<TAccountTokenProgram>;
   associatedTokenProgram?: Address<TAccountAssociatedTokenProgram>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -371,11 +369,11 @@ export type ExecuteTransferSplInput<
 export function getExecuteTransferSplInstruction<
   TAccountMint extends string,
   TAccountDepositor extends string,
-  TAccountMerchant extends string,
+  TAccountTo extends string,
   TAccountRelay extends string,
   TAccountRelayTransfer extends string,
   TAccountRelayVault extends string,
-  TAccountMerchantVault extends string,
+  TAccountToVault extends string,
   TAccountTokenProgram extends string,
   TAccountAssociatedTokenProgram extends string,
   TAccountSystemProgram extends string,
@@ -385,11 +383,11 @@ export function getExecuteTransferSplInstruction<
   input: ExecuteTransferSplInput<
     TAccountMint,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountRelayVault,
-    TAccountMerchantVault,
+    TAccountToVault,
     TAccountTokenProgram,
     TAccountAssociatedTokenProgram,
     TAccountSystemProgram,
@@ -400,11 +398,11 @@ export function getExecuteTransferSplInstruction<
   TProgramAddress,
   TAccountMint,
   TAccountDepositor,
-  TAccountMerchant,
+  TAccountTo,
   TAccountRelay,
   TAccountRelayTransfer,
   TAccountRelayVault,
-  TAccountMerchantVault,
+  TAccountToVault,
   TAccountTokenProgram,
   TAccountAssociatedTokenProgram,
   TAccountSystemProgram,
@@ -418,11 +416,11 @@ export function getExecuteTransferSplInstruction<
   const originalAccounts = {
     mint: { value: input.mint ?? null, isWritable: false },
     depositor: { value: input.depositor ?? null, isWritable: true },
-    merchant: { value: input.merchant ?? null, isWritable: false },
+    to: { value: input.to ?? null, isWritable: false },
     relay: { value: input.relay ?? null, isWritable: false },
     relayTransfer: { value: input.relayTransfer ?? null, isWritable: true },
     relayVault: { value: input.relayVault ?? null, isWritable: true },
-    merchantVault: { value: input.merchantVault ?? null, isWritable: true },
+    toVault: { value: input.toVault ?? null, isWritable: true },
     tokenProgram: { value: input.tokenProgram ?? null, isWritable: false },
     associatedTokenProgram: {
       value: input.associatedTokenProgram ?? null,
@@ -458,11 +456,11 @@ export function getExecuteTransferSplInstruction<
     accounts: [
       getAccountMeta(accounts.mint),
       getAccountMeta(accounts.depositor),
-      getAccountMeta(accounts.merchant),
+      getAccountMeta(accounts.to),
       getAccountMeta(accounts.relay),
       getAccountMeta(accounts.relayTransfer),
       getAccountMeta(accounts.relayVault),
-      getAccountMeta(accounts.merchantVault),
+      getAccountMeta(accounts.toVault),
       getAccountMeta(accounts.tokenProgram),
       getAccountMeta(accounts.associatedTokenProgram),
       getAccountMeta(accounts.systemProgram),
@@ -476,11 +474,11 @@ export function getExecuteTransferSplInstruction<
     TProgramAddress,
     TAccountMint,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountRelayVault,
-    TAccountMerchantVault,
+    TAccountToVault,
     TAccountTokenProgram,
     TAccountAssociatedTokenProgram,
     TAccountSystemProgram,
@@ -496,11 +494,11 @@ export type ParsedExecuteTransferSplInstruction<
   accounts: {
     mint: TAccountMetas[0];
     depositor: TAccountMetas[1];
-    merchant: TAccountMetas[2];
+    to: TAccountMetas[2];
     relay: TAccountMetas[3];
     relayTransfer: TAccountMetas[4];
     relayVault: TAccountMetas[5];
-    merchantVault: TAccountMetas[6];
+    toVault: TAccountMetas[6];
     tokenProgram: TAccountMetas[7];
     associatedTokenProgram: TAccountMetas[8];
     systemProgram: TAccountMetas[9];
@@ -532,11 +530,11 @@ export function parseExecuteTransferSplInstruction<
     accounts: {
       mint: getNextAccount(),
       depositor: getNextAccount(),
-      merchant: getNextAccount(),
+      to: getNextAccount(),
       relay: getNextAccount(),
       relayTransfer: getNextAccount(),
       relayVault: getNextAccount(),
-      merchantVault: getNextAccount(),
+      toVault: getNextAccount(),
       tokenProgram: getNextAccount(),
       associatedTokenProgram: getNextAccount(),
       systemProgram: getNextAccount(),

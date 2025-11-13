@@ -55,7 +55,7 @@ export function getExecuteTransferNativeDiscriminatorBytes() {
 export type ExecuteTransferNativeInstruction<
   TProgram extends string = typeof TOKEN_TRANSFER_RELAY_PROGRAM_ADDRESS,
   TAccountDepositor extends string | AccountMeta<string> = string,
-  TAccountMerchant extends string | AccountMeta<string> = string,
+  TAccountTo extends string | AccountMeta<string> = string,
   TAccountRelay extends string | AccountMeta<string> = string,
   TAccountRelayTransfer extends string | AccountMeta<string> = string,
   TAccountSystemProgram extends
@@ -70,9 +70,7 @@ export type ExecuteTransferNativeInstruction<
       TAccountDepositor extends string
         ? WritableAccount<TAccountDepositor>
         : TAccountDepositor,
-      TAccountMerchant extends string
-        ? WritableAccount<TAccountMerchant>
-        : TAccountMerchant,
+      TAccountTo extends string ? WritableAccount<TAccountTo> : TAccountTo,
       TAccountRelay extends string
         ? ReadonlyAccount<TAccountRelay>
         : TAccountRelay,
@@ -129,14 +127,14 @@ export function getExecuteTransferNativeInstructionDataCodec(): FixedSizeCodec<
 
 export type ExecuteTransferNativeAsyncInput<
   TAccountDepositor extends string = string,
-  TAccountMerchant extends string = string,
+  TAccountTo extends string = string,
   TAccountRelay extends string = string,
   TAccountRelayTransfer extends string = string,
   TAccountSystemProgram extends string = string,
   TAccountOperator extends string = string,
 > = {
   depositor: Address<TAccountDepositor>;
-  merchant: Address<TAccountMerchant>;
+  to: Address<TAccountTo>;
   relay?: Address<TAccountRelay>;
   relayTransfer?: Address<TAccountRelayTransfer>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -146,7 +144,7 @@ export type ExecuteTransferNativeAsyncInput<
 
 export async function getExecuteTransferNativeInstructionAsync<
   TAccountDepositor extends string,
-  TAccountMerchant extends string,
+  TAccountTo extends string,
   TAccountRelay extends string,
   TAccountRelayTransfer extends string,
   TAccountSystemProgram extends string,
@@ -155,7 +153,7 @@ export async function getExecuteTransferNativeInstructionAsync<
 >(
   input: ExecuteTransferNativeAsyncInput<
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountSystemProgram,
@@ -166,7 +164,7 @@ export async function getExecuteTransferNativeInstructionAsync<
   ExecuteTransferNativeInstruction<
     TProgramAddress,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountSystemProgram,
@@ -180,7 +178,7 @@ export async function getExecuteTransferNativeInstructionAsync<
   // Original accounts.
   const originalAccounts = {
     depositor: { value: input.depositor ?? null, isWritable: true },
-    merchant: { value: input.merchant ?? null, isWritable: true },
+    to: { value: input.to ?? null, isWritable: true },
     relay: { value: input.relay ?? null, isWritable: false },
     relayTransfer: { value: input.relayTransfer ?? null, isWritable: true },
     systemProgram: { value: input.systemProgram ?? null, isWritable: false },
@@ -226,7 +224,7 @@ export async function getExecuteTransferNativeInstructionAsync<
   return Object.freeze({
     accounts: [
       getAccountMeta(accounts.depositor),
-      getAccountMeta(accounts.merchant),
+      getAccountMeta(accounts.to),
       getAccountMeta(accounts.relay),
       getAccountMeta(accounts.relayTransfer),
       getAccountMeta(accounts.systemProgram),
@@ -239,7 +237,7 @@ export async function getExecuteTransferNativeInstructionAsync<
   } as ExecuteTransferNativeInstruction<
     TProgramAddress,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountSystemProgram,
@@ -249,14 +247,14 @@ export async function getExecuteTransferNativeInstructionAsync<
 
 export type ExecuteTransferNativeInput<
   TAccountDepositor extends string = string,
-  TAccountMerchant extends string = string,
+  TAccountTo extends string = string,
   TAccountRelay extends string = string,
   TAccountRelayTransfer extends string = string,
   TAccountSystemProgram extends string = string,
   TAccountOperator extends string = string,
 > = {
   depositor: Address<TAccountDepositor>;
-  merchant: Address<TAccountMerchant>;
+  to: Address<TAccountTo>;
   relay: Address<TAccountRelay>;
   relayTransfer: Address<TAccountRelayTransfer>;
   systemProgram?: Address<TAccountSystemProgram>;
@@ -266,7 +264,7 @@ export type ExecuteTransferNativeInput<
 
 export function getExecuteTransferNativeInstruction<
   TAccountDepositor extends string,
-  TAccountMerchant extends string,
+  TAccountTo extends string,
   TAccountRelay extends string,
   TAccountRelayTransfer extends string,
   TAccountSystemProgram extends string,
@@ -275,7 +273,7 @@ export function getExecuteTransferNativeInstruction<
 >(
   input: ExecuteTransferNativeInput<
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountSystemProgram,
@@ -285,7 +283,7 @@ export function getExecuteTransferNativeInstruction<
 ): ExecuteTransferNativeInstruction<
   TProgramAddress,
   TAccountDepositor,
-  TAccountMerchant,
+  TAccountTo,
   TAccountRelay,
   TAccountRelayTransfer,
   TAccountSystemProgram,
@@ -298,7 +296,7 @@ export function getExecuteTransferNativeInstruction<
   // Original accounts.
   const originalAccounts = {
     depositor: { value: input.depositor ?? null, isWritable: true },
-    merchant: { value: input.merchant ?? null, isWritable: true },
+    to: { value: input.to ?? null, isWritable: true },
     relay: { value: input.relay ?? null, isWritable: false },
     relayTransfer: { value: input.relayTransfer ?? null, isWritable: true },
     systemProgram: { value: input.systemProgram ?? null, isWritable: false },
@@ -322,7 +320,7 @@ export function getExecuteTransferNativeInstruction<
   return Object.freeze({
     accounts: [
       getAccountMeta(accounts.depositor),
-      getAccountMeta(accounts.merchant),
+      getAccountMeta(accounts.to),
       getAccountMeta(accounts.relay),
       getAccountMeta(accounts.relayTransfer),
       getAccountMeta(accounts.systemProgram),
@@ -335,7 +333,7 @@ export function getExecuteTransferNativeInstruction<
   } as ExecuteTransferNativeInstruction<
     TProgramAddress,
     TAccountDepositor,
-    TAccountMerchant,
+    TAccountTo,
     TAccountRelay,
     TAccountRelayTransfer,
     TAccountSystemProgram,
@@ -350,7 +348,7 @@ export type ParsedExecuteTransferNativeInstruction<
   programAddress: Address<TProgram>;
   accounts: {
     depositor: TAccountMetas[0];
-    merchant: TAccountMetas[1];
+    to: TAccountMetas[1];
     relay: TAccountMetas[2];
     relayTransfer: TAccountMetas[3];
     systemProgram: TAccountMetas[4];
@@ -381,7 +379,7 @@ export function parseExecuteTransferNativeInstruction<
     programAddress: instruction.programAddress,
     accounts: {
       depositor: getNextAccount(),
-      merchant: getNextAccount(),
+      to: getNextAccount(),
       relay: getNextAccount(),
       relayTransfer: getNextAccount(),
       systemProgram: getNextAccount(),

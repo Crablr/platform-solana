@@ -19,6 +19,8 @@ import {
   type ParsedInitializeInstruction,
   type ParsedReserveTransferNativeInstruction,
   type ParsedReserveTransferSplInstruction,
+  type ParsedRevertTransferNativeInstruction,
+  type ParsedRevertTransferSplInstruction,
 } from '../instructions';
 
 export const TOKEN_TRANSFER_RELAY_PROGRAM_ADDRESS =
@@ -66,6 +68,8 @@ export enum TokenTransferRelayInstruction {
   Initialize,
   ReserveTransferNative,
   ReserveTransferSpl,
+  RevertTransferNative,
+  RevertTransferSpl,
 }
 
 export function identifyTokenTransferRelayInstruction(
@@ -127,6 +131,28 @@ export function identifyTokenTransferRelayInstruction(
   ) {
     return TokenTransferRelayInstruction.ReserveTransferSpl;
   }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([102, 125, 21, 152, 146, 108, 25, 60])
+      ),
+      0
+    )
+  ) {
+    return TokenTransferRelayInstruction.RevertTransferNative;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([23, 87, 100, 26, 94, 234, 164, 104])
+      ),
+      0
+    )
+  ) {
+    return TokenTransferRelayInstruction.RevertTransferSpl;
+  }
   throw new Error(
     'The provided instruction could not be identified as a tokenTransferRelay instruction.'
   );
@@ -149,4 +175,10 @@ export type ParsedTokenTransferRelayInstruction<
     } & ParsedReserveTransferNativeInstruction<TProgram>)
   | ({
       instructionType: TokenTransferRelayInstruction.ReserveTransferSpl;
-    } & ParsedReserveTransferSplInstruction<TProgram>);
+    } & ParsedReserveTransferSplInstruction<TProgram>)
+  | ({
+      instructionType: TokenTransferRelayInstruction.RevertTransferNative;
+    } & ParsedRevertTransferNativeInstruction<TProgram>)
+  | ({
+      instructionType: TokenTransferRelayInstruction.RevertTransferSpl;
+    } & ParsedRevertTransferSplInstruction<TProgram>);

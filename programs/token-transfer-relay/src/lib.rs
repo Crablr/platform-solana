@@ -34,6 +34,7 @@ pub mod token_transfer_relay {
         // Create message hash from transfer amount
         let mut message: Vec<u8> = vec![];
         message.extend(params.uid.to_le_bytes());
+        message.extend(params.charge_id.to_le_bytes());
         message.extend(ctx.accounts.mint.key().to_bytes());
         message.extend(params.amount.to_le_bytes());
         message.extend(signature_expiration.to_le_bytes());
@@ -72,6 +73,7 @@ pub mod token_transfer_relay {
         // Create message hash from transfer amount
         let mut message: Vec<u8> = vec![];
         message.extend(params.uid.to_le_bytes());
+        message.extend(params.charge_id.to_le_bytes());
         message.extend(b"native");
         message.extend(params.amount.to_le_bytes());
         message.extend(signature_expiration.to_le_bytes());
@@ -101,7 +103,15 @@ pub mod token_transfer_relay {
         instructions::execute_transfer_spl(ctx, uid)
     }
 
+    pub fn revert_transfer_spl(ctx: Context<ExecuteTransferSpl>, uid: u128) -> Result<()> {
+        instructions::revert_transfer_spl(ctx, uid)
+    }
+
     pub fn execute_transfer_native(ctx: Context<ExecuteTransferNative>, uid: u128) -> Result<()> {
         instructions::execute_transfer_native(ctx, uid)
+    }
+
+    pub fn revert_transfer_native(ctx: Context<ExecuteTransferNative>, uid: u128) -> Result<()> {
+        instructions::revert_transfer_native(ctx, uid)
     }
 }

@@ -11,3 +11,5 @@ export * from './executeTransferSpl';
 export * from './initialize';
 export * from './reserveTransferNative';
 export * from './reserveTransferSpl';
+export * from './revertTransferNative';
+export * from './revertTransferSpl';

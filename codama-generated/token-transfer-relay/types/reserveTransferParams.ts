@@ -14,21 +14,29 @@ import {
   getU128Encoder,
   getU64Decoder,
   getU64Encoder,
+  getU8Decoder,
+  getU8Encoder,
   type FixedSizeCodec,
   type FixedSizeDecoder,
   type FixedSizeEncoder,
 } from '@solana/kit';
 
-export type ReserveTransferParams = { uid: bigint; amount: bigint };
+export type ReserveTransferParams = {
+  uid: bigint;
+  chargeId: number;
+  amount: bigint;
+};
 
 export type ReserveTransferParamsArgs = {
   uid: number | bigint;
+  chargeId: number;
   amount: number | bigint;
 };
 
 export function getReserveTransferParamsEncoder(): FixedSizeEncoder<ReserveTransferParamsArgs> {
   return getStructEncoder([
     ['uid', getU128Encoder()],
+    ['chargeId', getU8Encoder()],
     ['amount', getU64Encoder()],
   ]);
 }
@@ -36,6 +44,7 @@ export function getReserveTransferParamsEncoder(): FixedSizeEncoder<ReserveTrans
 export function getReserveTransferParamsDecoder(): FixedSizeDecoder<ReserveTransferParams> {
   return getStructDecoder([
     ['uid', getU128Decoder()],
+    ['chargeId', getU8Decoder()],
     ['amount', getU64Decoder()],
   ]);
 }
